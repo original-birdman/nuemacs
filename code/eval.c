@@ -73,7 +73,8 @@ static int val_atoi(const char *ustr) {
  * as a value unless it is included in also_allow, as it is used to pad
  * a double-width char and setting it here might by-pass or interfere with
  * that or a remapping to the $nodisplay value).
- * check_width is an array to limit the character width of the Unicdde
+ * It must also NOT be a high or low-surrogate (which is UTF16 stuff).
+ * check_width is an array to limit the character width of the Unicode
  * character. if it is NULL then any is allowed.
  * also_allow[] is an array of integer values which are also allowed
  * (expected to be some small magnitude number, -1, 0 etc.).
@@ -82,6 +83,14 @@ static int val_atoi(const char *ustr) {
  * by INT_MIN.
  * Both check_width and also_allow must have a INT_MIN at the end to
  * indicate the end of the array.
+ *
+ * NOTE! that we check for a number first, so:
+ *  set $var 5
+ * will set $var to U+0005, not the digit 5 in ASCII.
+ * To set it to "5" you need:
+ *  set $var 0x35
+ * or
+ *  set $var &asc 5
  */
 static int set_col_unicode(db *tdb, int *var2set, int check_width[],
      int also_allow[]) {
@@ -100,7 +109,8 @@ static int set_col_unicode(db *tdb, int *var2set, int check_width[],
         }
     }
     else {          /* Was a number - but was it valid? */
-        if ((uc >= 0) && (uc <= MAX_UNICODE_CHAR)) {
+        if ((uc > 0) && (uc <= MAX_UNICODE_CHAR) &&
+             ((uc < 0xD800) || (uc > 0xDFFF))) {    /* Not a surrogate */
             ok2set = TRUE;
         }
     }

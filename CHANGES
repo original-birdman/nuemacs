@@ -1304,3 +1304,9 @@ display.c
 ttdrivers.c
     Ensure any foreground colour gets set at startup.
 
+eval.c
+etc/uemacs.hlp
+    Don't allow UTF16 surrogates (or 0, by default) to be set in char
+    settable vars.  [eval.c]
+    Update comments and help on how to set ASCII numbers in suc cases.
+    [eval.c, uemacs.hlp]

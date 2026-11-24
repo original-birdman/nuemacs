@@ -1,4 +1,4 @@
-=>                   nuEmacs GGR4.207 Help Index     (21 Nov 2026)
+=>                   nuEmacs GGR4.208 Help Index     (24 Nov 2026)
 .. The very basics
 .. Cursor movement
 .. File commands
@@ -725,6 +725,19 @@ Unless noted as (read-only), these may be set as well as read.
                             Whereas xterm, konsole etc. will be able to
                             use fonts that can display the default $ovflw
                             and $nodisplay setting, consoles might not.
+
+NOTE: that for variables that are settable to a character ($curchar, $ovflw
+and $nodisplay) the setting value is checked first for being a number.
+So:
+    set $var 5
+will set $var to U+0005, not the digit 5 in ASCII.
+
+To set it to "5" you need:
+    set $var 0x35
+or
+    set $var &asc 5
+
+The latter is preferable.
 
 -------------------------------------------------------------------------------
 =>                      FUNCTIONS
