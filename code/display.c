@@ -564,6 +564,9 @@ static void updgar(void) {
     ml_rewriting = 1;       /* So we only wipe screen, not buffer */
     mlerase();              /* Ensure it is cleared */
     ml_rewriting = 0;
+
+/* Set any forground colour now */
+    TTforg(TRUE);
 }
 
 static int scrflags = 0;

@@ -372,7 +372,7 @@ static void TTopen(void) {
     TTputstr(TI);
     TTflush();
 
-/* Not sure of teh contenst of the screen or the current position of the
+/* Not sure of the contents of the screen or the current position of the
  * cursor either.
  */
     sgarbf = TRUE;
@@ -457,15 +457,15 @@ void TTforg(int set) {
 void TTstate(enum TTway w) {
     if (w == TTOPEN) {
         TTopen();
-        TTforg(TRUE);   /* Set colouring/highlighting to known state */
         TThilite(FALSE);
         TTflush();
-        sgarbf = TRUE;  /* Unknown screen state */
+        sgarbf = TRUE;  /* Unknown screen state - will set foreground */
     }
     else {
         TTclose();      /* stty to old modes    */
-/* Set colouring/highlighting off */
+/* Set any colouring/highlighting off */
         TTforg(FALSE);
+        TThilite(FALSE);
         TTflush();
     }
 }
