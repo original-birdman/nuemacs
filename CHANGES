@@ -1310,3 +1310,7 @@ etc/uemacs.hlp
     settable vars.  [eval.c]
     Update comments and help on how to set ASCII numbers in suc cases.
     [eval.c, uemacs.hlp]
+
+global.c
+    Change the _Static_assert check to work with the -std=gnu99 compiler
+    options we use.
