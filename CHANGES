@@ -1320,3 +1320,6 @@ main.c
 
 ttdriver.c
     Remove unused kbdpoll and restore flags in TTclose().
+
+etc/uemacs.hlp
+    Update the $rval help description.
