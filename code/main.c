@@ -1906,7 +1906,7 @@ int quit(int f, int n) {
         || (s =             /* User says it's OK.   */
             mlyesno("Modified buffers exist. Leave anyway")) == TRUE) {
 
-        vttidy();
+        vttidy();           /* Calls TTstate(TTCLOSE) */
 
         if (filock) {
             if (lockrel() != TRUE) {
@@ -1965,7 +1965,6 @@ int quit(int f, int n) {
 
         }
 #endif
-        TTforg(FALSE);  /* Just send the escape sequence as we go */
         if (f) exit(n);
         else   exit(0);
     }

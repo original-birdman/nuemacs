@@ -1314,3 +1314,6 @@ etc/uemacs.hlp
 global.c
     Change the _Static_assert check to work with the -std=gnu99 compiler
     options we use.
+
+main.c
+    Remove superfluous TTforg() call in quit().
