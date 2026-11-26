@@ -47,7 +47,6 @@
 #endif
 
 static int kbdflgs;             /* saved keyboard fd flags      */
-static int kbdpoll;             /* in O_NDELAY mode             */
 
 static struct termios otermios; /* original terminal characteristics */
 static struct termios ntermios; /* characteristics to use inside */
@@ -326,9 +325,8 @@ void TTinit(void) {
 
 }
 
-/* Iff we use an alternate screen for uemacs (xterm*) then we do not
- * need to flag the screen as garbled if we did a TTclose() previously.
- */
+/* Open and Close the terminal state. */
+
 static void TTopen(void) {
 
 /* Set the terminal in/output as we want it */
@@ -365,7 +363,6 @@ static void TTopen(void) {
     setbuffer(stdin, tibuf, INBUFSIZE);
 
     kbdflgs = fcntl(0, F_GETFL, 0);
-    kbdpoll = FALSE;
 
 /* Initialize the screen */
 
@@ -388,6 +385,7 @@ static void TTclose(void) {
     TTputstr(TE);
     TTflush();
     tcsetattr(0, TCSADRAIN, &otermios); /* restore terminal settings */
+    fcntl(0, F_SETFL, kbdflgs);
 }
 
 void TTeeol(void) {

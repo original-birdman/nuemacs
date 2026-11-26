@@ -1317,3 +1317,6 @@ global.c
 
 main.c
     Remove superfluous TTforg() call in quit().
+
+ttdriver.c
+    Remove unused kbdpoll and restore flags in TTclose().
