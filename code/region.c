@@ -387,7 +387,7 @@ int widen(int f, int n) {
  */
     mlwrite_one(MLbkt("Buffer is widened"));
     if (n < 0) {    /* Allow message to be read, but no reposition */
-        sleep(1);
+        tty_mspause(1000);  /* Clear on input */
     }
     else {
         reposition(FALSE, 0);

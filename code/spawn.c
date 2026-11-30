@@ -24,9 +24,10 @@
  * so use this to work it out.
  */
 static int decode_rval(int ws) {
+    if (ws == -1) return errno;                     /* No child created */
     if (WIFEXITED(ws))   return WEXITSTATUS(ws);    /* exit code */
     if (WIFSIGNALED(ws)) return 256 + WTERMSIG(ws); /* exited on signal */
-    return INT_MIN;                                 /* Unknown */
+    return ws;                                      /* Unknown */
 }
 
 /* Create a subjob with a copy of the command interpreter in it. When the
@@ -64,7 +65,7 @@ int spawncli(int f, int n) {
 #endif
     }
     rval = decode_rval(rval);
-    sleep(2);
+    tty_mspause(2000);
     TTstate(TTOPEN);
     checkscreensize(0);
 

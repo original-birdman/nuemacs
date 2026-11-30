@@ -688,7 +688,7 @@ static void parse_error(const char *pptr, const char *message) {
     char byte_saved = *tp;
     terminate_str(tp);  /* Temporarily fudge in end-of-string */
     mlwrite("%s<-: %s!", db_val(pat), message);
-    sleep(2);
+    sleep(2);           /* Force waiting for errors */
     *tp = byte_saved;
     return;
 }
@@ -1278,7 +1278,7 @@ static int mcstr(void) {
         if (group_cntr >= max_grp) {
             if (increase_group_info() != TRUE) {
                 mlwrite_one("Too many groups. Max is 255");
-                sleep(2);
+                sleep(2);   /* Force wait for errors */
                 return FALSE;
             }
         }
@@ -3820,7 +3820,7 @@ qprompt:
                 if (last_match.mline == NULL) { /* Nothing to undo. */
                     mlwrite_one("No previous match to undo");
                     TTbeep();
-                    sleep(1);
+                    tty_mspause(1000);  /* Let it clear on inpout */
                     goto pprompt;
                 }
                 curwp->w.dotp = last_match.mline;

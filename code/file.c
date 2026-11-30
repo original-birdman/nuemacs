@@ -810,7 +810,7 @@ static int ifile(const char *fname) {
 /* This doesn't need to set readin_mesg - which is only for start-up */
     mlwrite(MLbkt("%sInserted %d line%s%s"), emg, nlines,
         (nlines > 1)? "s": "", dmg);
-    if (s == FIOERR) sleep(1);  /* Let it be seen */
+    if (s == FIOERR) tty_mspause(1000); /* Let it be "clearably" seen */
 
 /* Advance to the next line and mark the window for changes */
     curwp->w.dotp = lforw(curwp->w.dotp);
@@ -890,7 +890,7 @@ int showdir_handled(const char *pname) {
         }
         else {
            mlwrite("No showdir userproc handler: %s", pname);
-           if (comline_processing) sleep(2);    /* Let user see it */
+           if (comline_processing) sleep(2);    /* Let user see it - and wait */
         }
         status = TRUE;
     }

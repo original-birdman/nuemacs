@@ -1438,13 +1438,8 @@ static void gtenv(dbp_dcl(res), const char *vname) {
     case EVVISMAC:          setval(ltos(vismac));
     case EVFILOCK:          setval(ltos(filock));
     case EVCRYPT:           setval(ue_itoa(crypt_mode));
-    case EVBRKTMS: {
-/* We deal in ms, so need to convert from the s + ns of timespec */
+    case EVBRKTMS:          setval(ue_itoa(pause_time));
 
-        time_t wt = (pause_time.tv_sec * 1000000000) + pause_time.tv_nsec;
-        wt = wt/1000000;    /* ns -> ms */
-        setval(ue_itoa(wt));
-    }
 /* This is a series of strings, so return it in a format that would
  * reparse to the correct setting.
  */
@@ -2042,15 +2037,8 @@ static int svar(struct variable_description *var, dbp_dcl(val)) {
             }
             break;
         }
-        case EVBRKTMS: {
-/* We deal in ms, so need to convert to the s + ns of timespec */
-            int bracket_ms = ue_atoi(value);
-            if (bracket_ms >= 1000) {
-                pause_time.tv_sec = bracket_ms/1000;
-                bracket_ms -= (int)pause_time.tv_sec*1000;
-            }
-            else pause_time.tv_sec = 0;
-            pause_time.tv_nsec = bracket_ms*1000000;
+        case EVBRKTMS: {    /* We deal in ms */
+            pause_time = ue_atoi(value);
             break;
         }
         case EVPPFXMAP: {

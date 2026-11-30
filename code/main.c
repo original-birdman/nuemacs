@@ -1225,7 +1225,7 @@ static int fmatch(char ch) {
  */
     if (count == 0) {
         update(FALSE);
-        nanosleep(&pause_time, NULL);
+        tty_mspause(pause_time);    /* Stop wait on type ahead */
     }
 
 /* Restore the original position */
@@ -1859,7 +1859,7 @@ int rdonly(void) {
 int no_null_here(void) {
     TTbeep();
     mlwrite_one("NUL characters are not allowed here");
-    sleep(1);
+    sleep(1);   /* Full wait on errors */
     return FALSE;
 }
 /* ======================================================================
@@ -2326,7 +2326,7 @@ int main(int argc, char **argv) {
 /* Set this up before running init files */
 
     if (!create_kbdmacro_buffer()) {    /* Set this up */
-        sleep(2);
+        tty_mspause(2000);      /* Allow tty input to stop wait */
         vttidy();
         exit(1);
     }
@@ -2377,7 +2377,7 @@ int main(int argc, char **argv) {
             for (bp = bheadp; bp != NULL; bp = bp->b_bufp) {
                 if (strcmp(bp->b_rpname, testp) == 0) {
                     mlwrite("Duplicated file: %s", *argv);
-                    sleep(1);
+                    tty_mspause(1000);
                     duplicate = TRUE;
                     break;
                 }

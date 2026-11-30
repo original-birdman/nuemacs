@@ -1296,14 +1296,14 @@ loop:
                 linstr(db_val(res.match));
             }
 /* Don't bother with this when playing a macro - that just results
- * in an unnecessary pause from the sleep().
+ * in an unnecessary pause from the sleep.
  */
             if ((db_len(res.choices) > 0) && (kbdmode != PLAY)) {
                 mlwrite_one(db_val(res.choices));
 /* We're about to goto post_exec, which will erase what we write,
- * so pause a while here to let it be read.
+ * so pause a while here to let it be read. Clear on tty input.
  */
-                if (res.found > 1) sleep((db_len(res.choices) >= 42)? 2: 1);
+                if (res.found > 1) tty_mspause(2000);
             }
         }
         else TTbeep();

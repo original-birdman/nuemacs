@@ -13,7 +13,9 @@
 #include <string.h>
 #include <utf8proc.h>
 #include <time.h>
+#include <poll.h>
 
+#include "estruct.h"
 #include "dyn_buf.h"
 
 /* FreeBSD (cclang) doesn't have strdupa(), so make our own....
@@ -324,7 +326,7 @@ extern meta_spec_flags_t meta_spec_active;
 /* GGR option flag bits */
 extern int ggr_opts;
 
-extern struct timespec pause_time;  /* Bracket match pause time */
+extern int pause_time;  /* Bracket match pause time in ms */
 
 /* A system-wide mark for temporarily saving the current locaiton. */
 
@@ -392,6 +394,10 @@ extern int fake_narrow;
 
 extern unicode_t ovflw;
 extern unicode_t nodisplay;
+
+/* For poll() calls */
+
+extern struct pollfd ue_wait;
 
 /* Crypt bits */
 

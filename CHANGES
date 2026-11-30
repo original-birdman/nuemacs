@@ -1323,3 +1323,23 @@ ttdriver.c
 
 etc/uemacs.hlp
     Update the $rval help description.
+
+eval.c
+file.c
+globals.c
+input.c
+main.c
+region.c
+search.c
+spawn.c
+ttdriver.c
+wrapper.c
+edef.h
+efunc.h
+    Add a tty_mspause() function for delay, but with exit on tty input.
+    [wrapper.c, efunc.h]
+    Change EVBRKTMS to set-up and use pause_time for tty_mspause()
+    rather than nanosleep(); [eval.c, globals.c, main.c, edef.h]
+    Move ue_wait definition. [globals.c, ttdriver.c, edef.h]
+    Change some sleep() calls to use tty_mspause(). [file.c, input.c,
+    main.c, region.c, search.c]

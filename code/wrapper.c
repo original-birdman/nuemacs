@@ -3,6 +3,7 @@
 #include <string.h>
 
 #include "unsigned.h"
+#include "edef.h"
 
 /* NOTE: These allocation routines all exit uemacs on failure.
  * We could try to call exit_via_signal to attempt a dump of modified
@@ -82,4 +83,9 @@ char *Xstrdup (const char *ostr) {
 void update_val_func(char **val, const char *newval) {
     *val = Xrealloc(*val, strlen(newval)+1);
     strcpy(*val, newval);
+}
+
+void tty_mspause(int ms) {
+    (void)poll(&ue_wait, 1, ms);
+    return;
 }

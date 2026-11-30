@@ -2,6 +2,8 @@
 
 #define GLOBALS_C
 
+#include <unistd.h>
+
 #include "estruct.h"
 #include "edef.h"
 
@@ -248,8 +250,7 @@ struct bc_info fcn_info;    /* Lookup command functions by func */
  */
 sysmark_t sysmark = { NULL, 0 };
 
-/* Stored as s + ns, but $brkt_ms works in ms */
-struct timespec pause_time = { 0, 200000000 };
+int pause_time = 500;   /* In ms */
 
 /* Where macro pins hang out */
 
@@ -298,6 +299,9 @@ const char *path_pfx_map_to[MAX_PFX_MAP];
 int path_pfx_map_from_len[MAX_PFX_MAP];
 int path_pfx_map_to_len[MAX_PFX_MAP];
 int path_pfx_map_valid = 0;
+
+/* This value must not be modified! */
+struct pollfd ue_wait = { STDIN_FILENO, POLLIN, 0 };
 
 /* Only run _Static_assert where it will work
  * Only one for me without this is an old Centos6 system with gcc 4.4.7

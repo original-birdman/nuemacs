@@ -506,6 +506,7 @@ extern void update_val_func(char **, const char *);
 #define update_val(var, val) \
     update_val_func((char **)&(var), (const char *)(val))
 
+extern void tty_mspause(int);
 #endif
 
 #ifdef DO_FREE

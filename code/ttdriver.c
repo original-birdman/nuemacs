@@ -114,8 +114,6 @@ void TTflush(void) {
  * all bytes in one go, but we do allow for a small delay in them
  * arriving for processing into one unicode character.
  */
-#include <poll.h>
-static struct pollfd ue_wait = { STDIN_FILENO, POLLIN, 0 };
 
 /* The valid count for this buffer, pending_rch, is a global.
  * We set the size to INBUFSIZE (64), but only tell read about
