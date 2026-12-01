@@ -307,7 +307,8 @@ struct pollfd ue_wait = { STDIN_FILENO, POLLIN, 0 };
  * Only one for me without this is an old Centos6 system with gcc 4.4.7
  */
 #undef CAN_ASSERT
-#if defined(__clang__) || \
+#if (defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 201112L)) || \
+     defined(__clang__) || \
     (defined(__GNUC__) && ((__GNUC__ > 4) || \
                           ((__GNUC__ == 4) && (__GNUC_MINOR__ >= 6))))
 #define CAN_ASSERT
