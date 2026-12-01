@@ -578,7 +578,7 @@ struct sigdefer{
     int is_deferred;
 };
 
-/* Values for calling TTstate in ttdrivers,c */
+/* Values for calling TTstate in ttdriver.c */
 
 enum TTway { TTOPEN, TTCLOSE };
 #endif

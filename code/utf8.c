@@ -77,10 +77,10 @@ int utf8_to_unicode(const char *line, int index, int len,
 /* Check whether the character is a Combining Class one - needed for
  * grapheme handling in display.c
  * We make a quick exit test for a char value less than the first combining
- * one (U+0300), as that wil cover the vast majority of cases.
- * The we check whether it has the combining_class property and if not
+ * one (U+0300), as that will cover the vast majority of cases.
+ * Then we check whether it has the combining_class property and if not
  * we also check for a utf8proc_category_string() of Mn or Me.
- * This means our decision as to whetehr we have a combining_type character
+ * This means our decision as to whether we have a combining_type character
  * is based on whichever version of libutf8proc we are using.
  */
 int combining_type(unicode_t uc) {

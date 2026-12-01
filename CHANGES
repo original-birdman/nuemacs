@@ -1343,3 +1343,15 @@ efunc.h
     Move ue_wait definition. [globals.c, ttdriver.c, edef.h]
     Change some sleep() calls to use tty_mspause(). [file.c, input.c,
     main.c, region.c, search.c]
+
+globals.c
+    Add __STDC_VERSION__ check to the CAN_ASSERT set-up.
+
+version.h
+etc/uemacs.rc
+(utf8.c)
+(estruct.h)
+    Typo fixes [utf8.c, estruct.h]
+    Update to GGR4.208
+
+==========
