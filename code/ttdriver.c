@@ -216,6 +216,15 @@ int TTtypahead(void) {
     return x;
 }
 
+/* Wait for specified to unless input arrives earlier.
+ * Ignore non +ve waits.
+ * Allow for already reaped input.
+*/
+void tty_mspause(int ms) {
+    if ((ms >= 0) && (pending_rch == 0)) (void)poll(&ue_wait, 1, ms);
+    return;
+}
+
 struct terminal term = {
 /* "Constants" (== variables that are set)
  * The next eight values are set dynamically at open/resize time.

@@ -1354,4 +1354,10 @@ etc/uemacs.rc
     Typo fixes [utf8.c, estruct.h]
     Update to GGR4.208
 
-==========
+========== GGR4.209
+
+ttdriver.c
+wrapper.c
+efunc.h
+    Move tty_mspause() from wrapper.c to ttdriver.c and check for
+    typeahead before calling poll().
