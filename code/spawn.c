@@ -65,8 +65,8 @@ int spawncli(int f, int n) {
 #endif
     }
     rval = decode_rval(rval);
-    tty_mspause(2000);
     TTstate(TTOPEN);
+    tty_mspause(2000);
     checkscreensize(0);
 
     return TRUE;

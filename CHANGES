@@ -1368,3 +1368,7 @@ etc/uemacs.hlp
 
 eval.c
     Prevent surrogate setting as a character as well as a U+ number.
+
+main.c
+spawn.c
+    Only use tty_mspause() if/when TTstate() is TTOPEN.
