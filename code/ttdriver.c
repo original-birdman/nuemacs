@@ -443,7 +443,7 @@ void TThilite(int state) {
 /* Code to set the foreground colour
  * Should only be called when the colour is changed, or the screen state
  * is unknown.
- * If called with an empty colour string it unsets colours.
+ * If called with set == FALSE it unsets ALL colours, including highlights.
  */
 void TTforg(int set) {
     char obuf[64];
@@ -470,7 +470,6 @@ void TTstate(enum TTway w) {
         TTclose();      /* stty to old modes    */
 /* Set any colouring/highlighting off */
         TTforg(FALSE);
-        TThilite(FALSE);
         TTflush();
     }
 }

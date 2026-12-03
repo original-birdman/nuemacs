@@ -1372,3 +1372,7 @@ eval.c
 main.c
 spawn.c
     Only use tty_mspause() if/when TTstate() is TTOPEN.
+
+ttdriver.c
+    Remove TThilite(FALSE) call in TTforg(FALSE) path as it could set
+    the foreground colout, and is redundant anyway.
