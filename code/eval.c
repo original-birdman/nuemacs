@@ -2038,7 +2038,9 @@ static int svar(struct variable_description *var, dbp_dcl(val)) {
             break;
         }
         case EVBRKTMS: {    /* We deal in ms */
-            pause_time = ue_atoi(value);
+            int val = ue_atoi(value);
+            if (val > 0) pause_time = val;
+            else         status = FALSE;
             break;
         }
         case EVPPFXMAP: {

@@ -1,4 +1,4 @@
-=>                   nuEmacs GGR4.208 Help Index     (24 Nov 2026)
+=>                   nuEmacs GGR4.208 Help Index     (03 Dec 2026)
 .. The very basics
 .. Cursor movement
 .. File commands
@@ -144,7 +144,7 @@ In C mode
  o  Any ), } or ] you type will result in the cursor being briefly
     displayed at the matching (, { or [.
     The time for this display is set by the $brkt_ms variable. The
-    default is 200ms.
+    default is 500ms, or a keystroke.
  o  Any # typed as the first non-whitespace character on a line will
     result in any whitespace being deleted and the # put in column 1,
     in anticipation of you wanting #if, #define, etc.

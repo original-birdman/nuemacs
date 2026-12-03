@@ -1361,3 +1361,7 @@ wrapper.c
 efunc.h
     Move tty_mspause() from wrapper.c to ttdriver.c and check for
     typeahead before calling poll().
+
+eval.c
+etc/uemacs.hlp
+    Disallow setting $brkt_ms to non-positive values.
