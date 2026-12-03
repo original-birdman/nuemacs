@@ -1301,17 +1301,17 @@ etc/uemacs.rc
 ========== GGR4.208
 
 display.c
-ttdrivers.c
+ttdriver.c
     Ensure any foreground colour gets set at startup.
 
 eval.c
 etc/uemacs.hlp
     Don't allow UTF16 surrogates (or 0, by default) to be set in char
     settable vars.  [eval.c]
-    Update comments and help on how to set ASCII numbers in suc cases.
+    Update comments and help on how to set ASCII numbers in such cases.
     [eval.c, uemacs.hlp]
 
-global.c
+globals.c
     Change the _Static_assert check to work with the -std=gnu99 compiler
     options we use.
 
@@ -1376,3 +1376,7 @@ spawn.c
 ttdriver.c
     Remove TThilite(FALSE) call in TTforg(FALSE) path as it could set
     the foreground colout, and is redundant anyway.
+
+spawn.c
+etc/uemacs.hlp
+    Add 512 to any errno from system() failures, and document it.

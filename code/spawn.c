@@ -24,7 +24,7 @@
  * so use this to work it out.
  */
 static int decode_rval(int ws) {
-    if (ws == -1) return errno;                     /* No child created */
+    if (ws == -1) return 512 + errno;               /* No child created */
     if (WIFEXITED(ws))   return WEXITSTATUS(ws);    /* exit code */
     if (WIFSIGNALED(ws)) return 256 + WTERMSIG(ws); /* exited on signal */
     return ws;                                      /* Unknown */
