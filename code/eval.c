@@ -108,12 +108,6 @@ static int set_col_unicode(db *tdb, int *var2set, int check_width[],
             ok2set = TRUE;
         }
     }
-    else {          /* Was a number - but was it valid? */
-        if ((uc > 0) && (uc <= MAX_UNICODE_CHAR) &&
-             ((uc < 0xD800) || (uc > 0xDFFF))) {    /* Not a surrogate */
-            ok2set = TRUE;
-        }
-    }
 
 /* If we do have a Unicode character, is it an allowed width? */
     if (ok2set && check_width) {
@@ -124,6 +118,14 @@ static int set_col_unicode(db *tdb, int *var2set, int check_width[],
                 ok2set = TRUE;
                 break;
             }
+        }
+    }
+
+/* Do we wish to disallow it on surrogate grounds? */
+
+    if (ok2set) {
+        if ((uc >= 0xD800) && (uc <= 0xDFFF)) { /* is a surrogate */
+            ok2set = FALSE;
         }
     }
 

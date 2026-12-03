@@ -1365,3 +1365,6 @@ efunc.h
 eval.c
 etc/uemacs.hlp
     Disallow setting $brkt_ms to non-positive values.
+
+eval.c
+    Prevent surrogate setting as a character as well as a U+ number.
