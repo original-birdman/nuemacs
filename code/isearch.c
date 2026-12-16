@@ -240,7 +240,7 @@ static unicode_t (*prev_idbg_func) (void);  /* Get character routine */
 static int call_time;                       /* 0 = delayed, 1 = instant */
 
 /* The structures to prime wwith the required input and check.
- * These are freed when the seacrh finishes.
+ * These are freed when the search finishes.
  */
 struct pending {
     unicode_t *input;   /* Input as a unicode_t array */
@@ -630,7 +630,7 @@ start_over:
             }
             cmd_offset -= 2;            /* Back up over Rubout and CHAR */
 /* If the removed CHAR was quoted, we have to remove the IS_QUOTE too.
- * We can only determine this by scannng the entire buffer from the
+ * We can only determine this by scanning the entire buffer from the
  * beginning, as an IS_QUOTE char may itself actually be quoted (and
  * hence not actually an IS_QUOTE).
  */

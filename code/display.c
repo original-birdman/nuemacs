@@ -35,7 +35,7 @@ static int taboff = 0;          /* tab offset for display       */
  *
  * Any malloc for extended grapheme data are dealt with as entries
  * are put into (malloc) or removed from (free) vscreen ONLY!
- * This means we can just copy (clone) entries ffrom vscreen to pscreen
+ * This means we can just copy (clone) entries from vscreen to pscreen
  * overwriting (discarding) anything that is there. No mallocs or frees
  * are needed for pscreen entries.
  */
@@ -565,7 +565,7 @@ static void updgar(void) {
     mlerase();              /* Ensure it is cleared */
     ml_rewriting = 0;
 
-/* Set any forground colour now */
+/* Set any foreground colour now */
     TTforg(TRUE);
 }
 
@@ -1359,7 +1359,7 @@ static void modeline(struct window *wp) {
     }
 
 /* The buffer name is the next item to display, but may now be shortened
- * according to the the screen width (and hence the modeline length).
+ * according to the screen width (and hence the modeline length).
  * So remember where we are now, build up the rh_side text then
  * get a buffer name display text based on what space is left.
  */
@@ -1748,7 +1748,7 @@ void update(int force) {
 /* Write a message into the message line. Keep track of the physical cursor
  * position.
  * A small class of printf like format items is handled by mlwrite() and
- * mlforce() - mlwrite_one() and mlforce_one() just take a striing.
+ * mlforce() - mlwrite_one() and mlforce_one() just take a string.
  * The handling is now hived off to mlwrite_ap for all four functions.
  *
  * GGR modified to handle utf8 strings.

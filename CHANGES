@@ -1384,3 +1384,18 @@ etc/uemacs.hlp
 word.c
 utf8.c
     Remove the code to uppercase a German sharp s (ß) to SS.
+
+bind.c
+display.c
+eval.c
+exec.c
+file.c
+fileio.c
+globals.c
+input.c
+isearch.c
+main.c
+random.c
+search.c
+window.c
+    Fix some typos in comments.

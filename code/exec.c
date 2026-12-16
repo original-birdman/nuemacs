@@ -1524,7 +1524,7 @@ failexit:
 
 /* If this was (meant to be) a procedure buffer, we must switch that off
  * so that we don't try to run it...
- * Just mark teh buffer type as "normal".
+ * Just mark the buffer type as "normal".
  */
     if (bstore) bstore->b_type = BTNORM;    /* Forcibly unmark macro type */
 

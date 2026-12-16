@@ -179,7 +179,7 @@ int help(int f, int n) {
 /* stock:
  *      String key name TO Command Key
  *      We needed to be careful about signedness in comparisons!!
- *      But nwo we compile with unsigned characters.
+ *      But now we compile with unsigned characters.
  *
  * char *keyname;       name of key to translate to Command key from
  */
@@ -299,7 +299,7 @@ static unicode_t getckey(int mflag) {
 
 /* change a key command to a string we can print out
  * The result is built up in a local buffer and we return the
- * address of this - so the assumpton is that this is used immediately
+ * address of this - so the assumption is that this is used immediately
  * (before any other call here).
  *
  * int c;               sequence to translate

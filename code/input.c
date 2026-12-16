@@ -1037,9 +1037,7 @@ int getstring(const char *prompt, db *buf, enum cmplt_type ctype) {
  */
     struct window wsave = wsave;
 
-/* We need to block async SIGWINCH until we have set-up all of the
- * variables we need after the longjmp.
- * But the only time that an async SIGWINCH is allowed to run is in
+/* The only time that an async SIGWINCH is allowed to run is in
  * get1key(), and we are not there.
  * So any SIGWINCH arriving now will be deferred.
  */
@@ -1150,7 +1148,7 @@ int getstring(const char *prompt, db *buf, enum cmplt_type ctype) {
 /* A copy of the main.c command loop from 3.9e, but things are a
  *  *little* different here..
  *
- * We start by ensuring that the minibuffer and messgae line display
+ * We start by ensuring that the minibuffer and message line display
  * is erased so that the later update redraws it all.
  */
 loop:
@@ -1352,7 +1350,7 @@ submit:     /* Tidy up */
 
 /* Find the contents of the current buffer, and its length, including
  * newlines to join lines, but excluding the final newline.
- * Only do this upto the requested return length.
+ * Only do this up to the requested return length.
  */
     struct line *mblp = lforw(bp->b_linep);
     dbp_set(buf, "");  /* Empty it */

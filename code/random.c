@@ -306,7 +306,7 @@ int quote(int f, int n) {
         int nc = n;
 /* We can't use a numeric arg to insert-string for nc > 1 (as we do for
  * self-insert code) as at this point we might be entering the text of
- * and argument to a commnd.
+ * and argument to a command.
  */
         while(nc--) {
             for (int j = 0; j < nbytes; j++) {
@@ -476,7 +476,7 @@ int entab(int f, int n) {
  *    o that makes no real sense for a command that runs over
  *      n lines,
  *    o it took no account of Unicode characters,
- *    o it didn't check the mark - or pins - on trimmmed text,
+ *    o it didn't check the mark - or pins - on trimmed text,
  *    o the documentation made no reference to the current point.
  *
  * int f, n;            default flag and numeric repeat count
@@ -992,20 +992,22 @@ int clrmes(int f, int n) {
 }
 
 /* Change the editor colour
- *  The colour spec format is:
+ *  The colour spec format is one of:
  *      fg=fgspec
  *      ml=fgspec/bgspec
  *
- *  where = global or hilite
- *  fg/bgspec = simple-color, nnn or #rrggbb
- *      simple-color is one of Black Red, Green, Yellow, Blue, Magenta,
+ *  where:
+ *      fg sets the foreground colour (you cannot set the background)
+ *      ml sets the message line (and highlight) colours
+ *
+ *  fgspec and bgspec = simple-colour, nnn or #rrggbb
+ *      simple-colour is one of Black Red, Green, Yellow, Blue, Magenta,
  *               Cyan or White
  *      nnn is a decimal number from 0 to 255 (or -ve to disable the
  *          colour)
  *      #rrggbb is a 24-bit RGB colour
  *  a blank spec leaves the current setting unchanged.
  *  a -ve value unsets the setting
- * fg/bg denote the foreground and background colour.
  *
  * See:
  *  https://en.wikipedia.org/wiki/ANSI_escape_code
@@ -1291,7 +1293,7 @@ int itokens(int f, int n) {
 }
 
 /* Insert a string into current buffer at current point
- * In macros it inserts the evaulated first token (so a quoted string
+ * In macros it inserts the evaluated first token (so a quoted string
  * may be used).
  * In interactive mode it will insert the entire response (but ^X-<CR> will
  * replicated macro-mode).
@@ -1327,7 +1329,7 @@ exit:
 /* GGR - extras follow */
 
 /* Delete all but one white around cursor.
- * With a -ve arg alwats return TRUE.
+ * With a -ve arg always return TRUE.
  * If the abs value of the arg is 2 (so +2 or -2) always leave a space
  * even if there was not one originally (so "forceone").
  */

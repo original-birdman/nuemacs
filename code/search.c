@@ -1752,7 +1752,7 @@ static int rmcstr(void) {
 
 /* If we had metacharacters in the struct magic_replacement array previously,
  * free up any parts that may have been allocated (before we reset slow_scan).
- * NOTE: That we only free things befoe we create the next one.
+ * NOTE: That we only free things before we create the next one.
  * So we have to call here from valgrind's DO_FREE section at the end.
  */
     if (rmagical) rmcclear();
@@ -2314,7 +2314,7 @@ static int readpattern(const char *prompt, db *apat, enum cmplt_type ctype) {
  */
 
 /* For non-overlapping, reverse slow searches we need to set-up an
- * artifical barrier beyond which we don't retrieve characters.
+ * artificial barrier beyond which we don't retrieve characters.
  */
 static struct line *barrier_endline;
 static int barrier_offset;
@@ -2568,7 +2568,7 @@ try_next_choice:
  * *backwards* until amatch() succeeds. We then have the maximal match.
  *
  * NOTE: that if amatch() returns a success then we have completed a
- * succesful search. We're succesfull to get here, and amatch() has
+ * successful search. We're successful to get here, and amatch() has
  * said were successful from here on. So we will have completed the
  * entire match and just have to unwind.
  */
@@ -3406,7 +3406,7 @@ int scanmore(db *patrn, int dir, enum isearch_t stype) {
 
 /* Current position.
  * Only need to save these if we do some movement prior to the actual search,
- * so that the may be restorted on failure.
+ * so that the may be restored on failure.
  * They are only restored if the search fails and sm_line is no longer NULL.
  */
     struct line *sm_line = NULL;
@@ -3463,7 +3463,7 @@ int scanmore(db *patrn, int dir, enum isearch_t stype) {
  * back(forward) to the *start* of the previous match before running.
  * This is so that the group_match data gets set for the entire match,
  * as we will actually be matching the entire string, even if only the
- * "next char" is actuallyy a match.
+ * "next char" is actually a match.
  * This also means that t t e finds a match in ...ttte... rather than
  * missing it by having matched the first "tt" and only trying from the
  * end of that when the e comes along.
@@ -3820,7 +3820,7 @@ qprompt:
                 if (last_match.mline == NULL) { /* Nothing to undo. */
                     mlwrite_one("No previous match to undo");
                     TTbeep();
-                    tty_mspause(1000);  /* Let it clear on inpout */
+                    tty_mspause(1000);  /* Let it clear on input */
                     goto pprompt;
                 }
                 curwp->w.dotp = last_match.mline;

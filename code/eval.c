@@ -327,7 +327,7 @@ int nxti_usrvar(int ci) {
  *
  * NOTE that this works out where an item would need to be inserted
  * (-1 if it would need to be after the last element).
- * It returns multiple bits of info via a structuyre, so tha the caller
+ * It returns multiple bits of info via a structuyre, so that the caller
  * can also work out whether the item is actually there and, if so,
  * where.
  *
@@ -344,7 +344,7 @@ struct bc_res *start_item(const char *look4, const struct bc_info *dp) {
     bci.test_res = 0;
 
 /* Since we will never call this routine for an empty index the loop
- * will always be entered and te will get a value.
+ * will always be entered and "te" will get a value.
  * So use this declaration to avoid compiler warnings about "may be
  * used uninitialized".
  */
@@ -1181,7 +1181,7 @@ static void gtfun(dbp_dcl(res), const char *fname) {
  * Use &ptf to format the results as you wish.
  * The first 5 all take 2 real args and retval = 1 real result (as strings)
  * Overflow results in +/-INF
- * Undeflow results in 0.
+ * Underflow results in 0.
  * Invalid bit patterns result in NAN - but you shouldn't be able
  * to get those. However, you can enter NAN as a number, or
  * multiply INF by 0.

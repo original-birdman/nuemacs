@@ -16,7 +16,7 @@
 
 /* Reposition dot in the current window to line "n". If the argument is
  * positive, it is that line. If it is negative it is that line from the
- * bottom. If it is 0 the window is centered (this is what the standard
+ * bottom. If it is 0 the window is centred (this is what the standard
  * redisplay code does). With no argument it defaults to 0. Bound to M-!.
  */
 int reposition(int f, int n) {
@@ -28,7 +28,7 @@ int reposition(int f, int n) {
 }
 
 /* Refresh the screen. With no argument, it just does the refresh. With an
- * argument it recenters "." in the current window. Bound to "C-L".
+ * argument it recentres "." in the current window. Bound to "C-L".
  */
 int redraw(int f, int n) {
     UNUSED(n);
@@ -140,7 +140,7 @@ int mvdnwind(int f, int n) {
 
 /* Move the current window up by "arg" lines. Recompute the new top line of
  * the window. Look to see if "." is still on the screen. If it is, you win.
- * If it isn't, then move "." to center it in the new framing of the window
+ * If it isn't, then move "." to centre it in the new framing of the window
  * (this command does not really move "."; it moves the frame). Bound to
  * "C-X C-P".
  */
@@ -573,7 +573,7 @@ void old_sizer(int n) {
 }
 
 /* The new method of screen height changing.
- * If we grap a border and drag it we'll get consecutive
+ * If we grab a border and drag it we'll get consecutive
  * in/decrements by 1. Which would all be applied to the first
  * window in the list. So remember increments-by-1 and add a skip if
  * we're still going in the same direction.

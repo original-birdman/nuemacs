@@ -471,7 +471,7 @@ static int simple_callback(void *data, uintptr_t pc) {
 
 /* ======================================================================
  * Print the trace back info.
- * Tries to open a file in uemacs-dumps to contan it too and, if it does,
+ * Tries to open a file in uemacs-dumps to contain it too and, if it does,
  * puts an entry for it into INDEX so that it will get autocleaned.
  */
 static void do_stackdump(void) {
@@ -869,7 +869,7 @@ com_arg *multiplier_check(int c) {
             else {
 /* Overflow check  - _builtin_*_overflow only from gcc5+ (and Clang 3.8)
  * On overflow reset the counter to 1, to avoid any unintentional
- * insertion of 2billion+ characters or newline if teh next input is
+ * insertion of 2billion+ characters or newline if the next input is
  * not ctl-G.
  */
 #if defined(__clang__) || __GNUC__ >= 5
@@ -923,7 +923,7 @@ com_arg *multiplier_check(int c) {
             if (ca.c == reptc) {
 /* Overflow check  - _builtin_*_overflow only from gcc5+ (and Clang 3.8)
  * On overflow reset the counter to 1, to avoid any unintentional
- * insertion of 2billion+ characters or newline if teh next input is
+ * insertion of 2billion+ characters or newline if the next input is
  * not ctl-G.
  */
 #if defined(__clang__) || __GNUC__ >= 5
@@ -2148,7 +2148,7 @@ int main(int argc, char **argv) {
  * of a symbolic link target.
  * So we can't use the struct stat st_size from an lstat() call.
  * Loop until the length of the result is less than the size of
- * teh buffer we gave it to fill.
+ * the buffer we gave it to fill.
  */
     size_t bufsiz = 0;
     char *exec_file = NULL;

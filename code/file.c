@@ -128,7 +128,7 @@ const char *fixup_fname(const char *fn) {
  * Change any "/./" entries to "/".
  * Strip out ".." entries and their parent  (xxx/../yyy -> yyy)
  * If we do not have an absolute path then a starting .. will take us up
- * to our parent, so we have to prepend teh current dir and start again.
+ * to our parent, so we have to prepend the current dir and start again.
  * But ensure we don't loop.
  */
     int redo_done = FALSE;
@@ -145,7 +145,7 @@ do_again:
     int n_dots = 0;
     abs_path = (db_charat(tfn, 0) == '/');
 /* For non-empty paths that do not start with / we pretend we
- * are already at a /, so that leadin , and .. get handled.
+ * are already at a /, so that leading , and .. get handled.
  */
     int at_slash;
     if (abs_path || (db_len(tfn) == 0)) {
@@ -158,7 +158,7 @@ do_again:
 /* Note that ndots can only ever be 0, 1 or 2.
  * For ndots to be non-zero at_slash must have been set,
  * which means slp[0] will have a value, so handle_dots() is OK.
- * But it will not be set for teh leading dots at_slash fudge above.
+ * But it will not be set for the leading dots at_slash fudge above.
  * But this is OK as any such case will drop sli below 0 in handle_dots()
  * and force a redo with the full path.
  */
@@ -501,7 +501,7 @@ static int resetkey(void) { /* Reset the encryption key if needed */
  * initial calls to myencrypt().
  * For that we need the raw encryption key, but we store this
  * encrypted. But the encryption is symmetric, so we can retrieve it by
- * encrypting it again - then use that to initalize things again.
+ * encrypting it again - then use that to initialize things again.
  * Hence the odd double-set of calls.
  * We also need to know whether to reset with a buffer or global key,
  * and that is covered by the ukey/klen fetch above.
@@ -658,7 +658,7 @@ int readin(const char *infname, int lockfl) {
 /* Check that we can actually get the real pathname.
  * (Even though set_buffer_filenames() will have just made this call)
  * If it return the input buffer as its result, then it will have
- * failed, e.g. trying to open a new file in a non-existant directory.
+ * failed, e.g. trying to open a new file in a non-existent directory.
  * So we can post a warning message.
  */
     if (get_uniqpath(fname) == fname) { /* Unable to get real path */

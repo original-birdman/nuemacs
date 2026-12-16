@@ -139,7 +139,7 @@ int hscroll = FALSE;
 int hjump = 1;
 int autodos = TRUE;         /* Default is to do the check */
 /* Set the default to the expected GNU/Linux case
- * but allow it to be overriden by a compile-time define.
+ * but allow it to be overridden by a compile-time define.
  */
 #ifndef SDIR_SKIP
 #define SDIR_SKIP 8
@@ -300,7 +300,7 @@ int path_pfx_map_from_len[MAX_PFX_MAP];
 int path_pfx_map_to_len[MAX_PFX_MAP];
 int path_pfx_map_valid = 0;
 
-/* This value must not be modified! */
+/* This first 2 field values must not be modified! */
 struct pollfd ue_wait = { STDIN_FILENO, POLLIN, 0 };
 
 /* Only run _Static_assert where it will work

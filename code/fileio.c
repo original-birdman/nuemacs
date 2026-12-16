@@ -342,7 +342,7 @@ static void add_to_fline(int len) {
 }
 
 /* The actual callable function.
- * This starte with a new empty fline and fills it with the next line's data
+ * This started with a new empty fline and fills it with the next line's data
  * in a malloc'ed area.
  * The building is done by add_to_fline().
  * If there is no data at all (an empty file) fline is not allocated.
