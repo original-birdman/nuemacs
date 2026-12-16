@@ -1399,3 +1399,10 @@ random.c
 search.c
 window.c
     Fix some typos in comments.
+
+version.h
+etc/uemacs.hlp
+etc/uemacs.rc
+    Update to GGR4.209
+
+==========
