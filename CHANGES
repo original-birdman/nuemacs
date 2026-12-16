@@ -1375,8 +1375,12 @@ spawn.c
 
 ttdriver.c
     Remove TThilite(FALSE) call in TTforg(FALSE) path as it could set
-    the foreground colout, and is redundant anyway.
+    the foreground colour, and is redundant anyway.
 
 spawn.c
 etc/uemacs.hlp
     Add 512 to any errno from system() failures, and document it.
+
+word.c
+utf8.c
+    Remove the code to uppercase a German sharp s (ß) to SS.

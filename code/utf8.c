@@ -213,7 +213,7 @@ int prev_utf8_offset(const char *buf, int offset, int grapheme_start) {
 /* Have we found a valid start code?
  * NOTE that the test needs marker (which is defined as signed, for sign
  * extension when shifting right) to be an unsigned char, to allow the
- * correct compariosn with (unsigned) c & ~valmask.
+ * correct comparison with (unsigned) c & ~valmask.
  */
                 if ((c & ~valmask) == (unsigned char)marker) {
                     addin = (c & valmask);
@@ -548,16 +548,10 @@ void utf8_recase(int want, const char *in, int len, struct mstr *mstr) {
         mstr->uc++;
 
 /* There may be some special cases.
- * The German Sharp S (ß) uppercases to ẞ in libutf8proc, but that isn't
- * used in standard German - SS is. So lower->upper isn't reversible!
- * Other special cases may be needed...
- */
-        if ((want == UTF8_UPPER) && (uc == 0x00df)) {
-            add_to_res(mstr, "SS", 2, rec_incr);
-            continue;
-        }
-
-/* If this isn't a base character or it doesn't change when
+ * But since 2024 German has preferred an uppercase ẞ to SS.
+ * So the special case for 0x00df has been removed (from word.c too).
+ *
+ * If this isn't a base character or it doesn't change when
  * run through the case-mapper, just copy it verbatim.
  */
         unicode_t nuc;

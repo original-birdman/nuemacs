@@ -149,7 +149,7 @@ int forwword(int f, int n) {
  * a multi-char grapheme) to be a particular case.
  * For use by upper/lower/cap-word() and equiv.
  * The return value is the increase in bytes used for the current
- * characters (so mahy be -ve).
+ * characters (so may be -ve).
  */
 int ensure_case(int want_case) {
 
@@ -176,27 +176,21 @@ int ensure_case(int want_case) {
     int orig_utf8_len = lgetgrapheme(&gc, FALSE);   /* Doesn't move doto */
 /* We only look at the base character for casing.
  * If it's not changed by the caser(), leave now...
+ * Since 2024 German has preferred an uppercase ẞ to SS.
+ * So the special case for 0x00df has been removed (also removd in utf8.c).
  * Although we will (try to) handle the perverse case of a German sharp.
- * If we have a bare ß and are uppercasing, insert "SS" instead...
- * Since utf8_recase() in utf8.c does this.
  *
  * If we have something to do we insert the new character first (so
  * that any mark at the point gets updated correctly by linsert_*())
  * then delete the old char, then restore doto (possibly adjusted).
  * lputgrapheme() and ldelete() adjust marks/pins (and dot) for us.
  */
-    if ((want_case == UTF8_UPPER) &&    /* Bare German sharp? */
-        (gc.uc == 0x00df) && (gc.cdm == 0)) {
-        linsert_byte(2, 'S');           /* Inserts "SS" */
-    }
-    else {
-        unicode_t nuc = caser(gc.uc);   /* Get the case-translated uc */
-        if (nuc == gc.uc) goto ensure_ex_free;  /* No change */
-        gc.uc = nuc;
-        lputgrapheme(&gc);              /* Insert the whole thing */
-        int new_utf8_len = curwp->w.doto - saved_doto;  /* Bytes added */
-        doto_change = new_utf8_len - orig_utf8_len;
-    }
+    unicode_t nuc = caser(gc.uc);   /* Get the case-translated uc */
+    if (nuc == gc.uc) goto ensure_ex_free;  /* No change */
+    gc.uc = nuc;
+    lputgrapheme(&gc);              /* Insert the whole thing */
+    int new_utf8_len = curwp->w.doto - saved_doto;  /* Bytes added */
+    doto_change = new_utf8_len - orig_utf8_len;
     ldelete(orig_utf8_len, FALSE);
 
     curwp->w.doto = saved_doto;          /* Restore position */
@@ -621,7 +615,7 @@ static int do_actual_wrap(int wdel) {
     if (lused(curwp->w.dotp) == 0) return FALSE;    /* Empty line */
 
 /* Remember where we are and get to the start of the current/previous word.
- * If we are not at whitespace, go forw 1 first, just in case we are at
+ * If we are not at whitespace, go forward 1 first, just in case we are at
  * the start of a word.
  */
     int orig_offs = curwp->w.doto;
