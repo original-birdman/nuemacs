@@ -108,6 +108,9 @@ static int set_col_unicode(db *tdb, int *var2set, int check_width[],
             ok2set = TRUE;
         }
     }
+    else {          /* Was a number - but was it valid? */
+        if ((uc > 0) && (uc <= MAX_UNICODE_CHAR)) ok2set = TRUE;
+    }
 
 /* If we do have a Unicode character, is it an allowed width? */
     if (ok2set && check_width) {
@@ -327,7 +330,7 @@ int nxti_usrvar(int ci) {
  *
  * NOTE that this works out where an item would need to be inserted
  * (-1 if it would need to be after the last element).
- * It returns multiple bits of info via a structuyre, so that the caller
+ * It returns multiple bits of info via a structure, so that the caller
  * can also work out whether the item is actually there and, if so,
  * where.
  *
@@ -529,7 +532,7 @@ static const char *xlat(const char *source, const char *lookup,
  */
     int llen = istrlen(lookup);
     int tlen = istrlen(trans);
-/* Since we have no idea how large llen is, don't use teh stack for this
+/* Since we have no idea how large llen is, don't use the stack for this
  * So we need to free mtp as we exit.
  */
     struct map_table *mtp = Xmalloc((size_t)llen*sizeof(struct map_table));
@@ -2040,9 +2043,12 @@ static int svar(struct variable_description *var, dbp_dcl(val)) {
             break;
         }
         case EVBRKTMS: {    /* We deal in ms */
-            int val = ue_atoi(value);
-            if (val > 0) pause_time = val;
-            else         status = FALSE;
+            int ms = ue_atoi(value);
+            if (ms >= 0) pause_time = ms;
+            else {
+                mlforce_one(1, "$brkt_ms must be a number, 0 or more");
+                status = FALSE;
+            }
             break;
         }
         case EVPPFXMAP: {

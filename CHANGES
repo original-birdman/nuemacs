@@ -1405,4 +1405,8 @@ etc/uemacs.hlp
 etc/uemacs.rc
     Update to GGR4.209
 
-==========
+========== GGR4.210
+
+eval.c
+    Allow valid numbers in set_col_unicode().
+    Allow 0 for $brkt_ms.
