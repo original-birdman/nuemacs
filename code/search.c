@@ -3406,7 +3406,7 @@ int scanmore(db *patrn, int dir, enum isearch_t stype) {
 
 /* Current position.
  * Only need to save these if we do some movement prior to the actual search,
- * so that the may be restored on failure.
+ * so that they may be restored on failure.
  * They are only restored if the search fails and sm_line is no longer NULL.
  */
     struct line *sm_line = NULL;

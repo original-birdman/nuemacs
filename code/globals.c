@@ -300,7 +300,7 @@ int path_pfx_map_from_len[MAX_PFX_MAP];
 int path_pfx_map_to_len[MAX_PFX_MAP];
 int path_pfx_map_valid = 0;
 
-/* This first 2 field values must not be modified! */
+/* The first 2 field values must not be modified! */
 struct pollfd ue_wait = { STDIN_FILENO, POLLIN, 0 };
 
 /* Only run _Static_assert where it will work

@@ -216,8 +216,8 @@ int TTtypahead(void) {
     return x;
 }
 
-/* Wait for specified to unless input arrives earlier.
- * Ignore non +ve waits.
+/* Wait for specified time unless input arrives earlier.
+ * Ignore waits not >0.
  * Allow for already reaped input.
 */
 void tty_mspause(int ms) {

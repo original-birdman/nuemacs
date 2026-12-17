@@ -1419,3 +1419,15 @@ spawn.c
 
 etc/uemacs.hlp
     Correct the $rval description.
+
+buffer.c
+file.c
+globals.c
+isearch.c
+names.c
+random.c
+search.c
+ttdriver.c
+window.c
+word.c
+    Fix some typos in comments.

@@ -177,8 +177,7 @@ int ensure_case(int want_case) {
 /* We only look at the base character for casing.
  * If it's not changed by the caser(), leave now...
  * Since 2024 German has preferred an uppercase ẞ to SS.
- * So the special case for 0x00df has been removed (also removd in utf8.c).
- * Although we will (try to) handle the perverse case of a German sharp.
+ * So the special case for 0x00df has been removed (also removed in utf8.c).
  *
  * If we have something to do we insert the new character first (so
  * that any mark at the point gets updated correctly by linsert_*())

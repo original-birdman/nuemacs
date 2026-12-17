@@ -642,7 +642,7 @@ int readin(const char *infname, int lockfl) {
     if ((s = bclear(bp)) != TRUE) return s; /* Might be old. */
     bp->b_flag &= ~(BFINVS | BFCHG);
 
-/* If we are modfying the buffer that the match-group info points
+/* If we are modifying the buffer that the match-group info points
  * to we have to mark them as invalid.
  */
     if (bp == group_match_buffer) group_match_buffer = NULL;
@@ -769,7 +769,7 @@ static int ifile(const char *fname) {
     bp->b_flag |= BFCHG;    /* we have changed      */
     bp->b_flag &= ~BFINVS;  /* and are not temporary */
 
-/* If we are modfying the buffer that the match-group info points
+/* If we are modifying the buffer that the match-group info points
  * to we have to mark them as invalid.
  */
     if (bp == group_match_buffer) group_match_buffer = NULL;

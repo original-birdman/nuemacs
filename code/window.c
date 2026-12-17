@@ -219,7 +219,7 @@ int onlywind(int f, int n) {
  */
 int delwind(int f, int n) {
     UNUSED(f); UNUSED(n);
-    struct window *wp;      /* window to recieve deleted space */
+    struct window *wp;      /* window to receive deleted space */
     struct window *lwp;     /* ptr window before curwp */
     int target;             /* target line to search for */
 

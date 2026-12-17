@@ -240,7 +240,7 @@ static int *next_name_index = NULL;
 void init_namelookup(void) {
     struct fields fdef;
 
-/* We need to set this to NULL, so that teh Xrealloc() in index_keystr()
+/* We need to set this to NULL, so that the Xrealloc() in index_keystr()
  * in bind.c will work.
  */
     key_info.ip = NULL;

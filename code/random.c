@@ -898,7 +898,7 @@ static int adjustmode(int kind, int global) {
     int status;     /* error return on input */
 
     char prompt[50];    /* string to prompt user with */
-    db_bufdef(cbuf);    /* buffer to recieve mode name into */
+    db_bufdef(cbuf);    /* buffer to receive mode name into */
 
 /* Build the proper prompt string */
     sprintf(prompt, "%sode to %s: ", (global)? "Global m": "M",

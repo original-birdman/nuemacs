@@ -239,7 +239,7 @@ static unicode_t get_char(void) {
 static unicode_t (*prev_idbg_func) (void);  /* Get character routine */
 static int call_time;                       /* 0 = delayed, 1 = instant */
 
-/* The structures to prime wwith the required input and check.
+/* The structures to prime with the required input and check.
  * These are freed when the search finishes.
  */
 struct pending {
