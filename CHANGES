@@ -1431,3 +1431,10 @@ ttdriver.c
 window.c
 word.c
     Fix some typos in comments.
+
+version.h
+etc/uemacs.hlp
+etc/uemacs.rc
+    Update to GGR4.210
+
+==========
