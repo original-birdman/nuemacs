@@ -1413,3 +1413,6 @@ eval.c
 
 main.c
     Correct a sleep() time (seconds, not ms).
+
+spawn.c
+    Fix delay on return from shell.

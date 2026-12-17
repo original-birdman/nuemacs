@@ -65,8 +65,8 @@ int spawncli(int f, int n) {
 #endif
     }
     rval = decode_rval(rval);
+    if (rval != 0) sleep(2);    /* Leave any shell output/error on view */
     TTstate(TTOPEN);
-    tty_mspause(2000);
     checkscreensize(0);
 
     return TRUE;
@@ -353,7 +353,7 @@ int filter_buffer(int f, int n) {
  */
     bp->b_flag &= ~BFCHG;
 
-/* If we are modfying the buffer that the match-group info points
+/* If we are modifying the buffer that the match-group info points
  * to we want to mark them as invalid - readin() will do that.
  * Report any failure, then continue to tidy up... */
     if ((s = readin(db_val(fltout), FALSE)) == FALSE) {
