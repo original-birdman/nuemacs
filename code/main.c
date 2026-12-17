@@ -2326,7 +2326,7 @@ int main(int argc, char **argv) {
 /* Set this up before running init files */
 
     if (!create_kbdmacro_buffer()) {    /* Set this up */
-        sleep(2000);    /* Let the user see it */
+        sleep(2); /* Let the user see it */
         vttidy();
         exit(1);
     }

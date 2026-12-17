@@ -1410,3 +1410,6 @@ etc/uemacs.rc
 eval.c
     Allow valid numbers in set_col_unicode().
     Allow 0 for $brkt_ms.
+
+main.c
+    Correct a sleep() time (seconds, not ms).
