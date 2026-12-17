@@ -669,7 +669,6 @@ Unless noted as (read-only), these may be set as well as read.
                             will be 256 + the signal number.
                             If the child could not be run at all, this
                             is 512 + the errno value from system().
-                            An unknown return value will be set to INT_MIN.
     $tab .................. tab (only 4 or 8 allowed)
     $overlap .............. Overlap on next/prev page
     $jump ................. Number of lines to jump on scroll

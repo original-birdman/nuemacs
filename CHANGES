@@ -1416,3 +1416,6 @@ main.c
 
 spawn.c
     Fix delay on return from shell.
+
+etc/uemacs.hlp
+    Correct the $rval description.
